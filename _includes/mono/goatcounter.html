@@ -1,13 +1,15 @@
 {%- comment -%}
 GoatCounter for the mono theme. Loads only when `goatcounter` is set in _config.yml (the site code,
 as in <code>.goatcounter.com). count.js skips localhost on its own. On posts the recorded path is pinned
-to the canonical permalink, and the page's own visitor count is fetched into the header's meta line.
+to the canonical permalink, and the page's own visitor count is fetched into the header's meta line. The home
+page footer shows the site-wide count the same way, using GoatCounter's special TOTAL path. Include this after
+the footer, since the script looks for the element straight away.
 {%- endcomment -%}
 {%- assign gc_url = 'https://' | append: site.goatcounter | append: '.goatcounter.com' -%}
 <script data-goatcounter="{{ gc_url }}/count"{% if page.layout == 'post' %} data-goatcounter-settings='{"path": "{{ page.url }}"}'{% endif %} async src="https://gc.zgo.at/count.js"></script>
-{%- if page.layout == 'post' %}
+{%- if page.layout == 'post' or page.url == '/' %}
 <script>
-  // Fill in "· N views" once GoatCounter answers; stay hidden on any failure or a zero count.
+  // Fill in "· N views" (this post, or the whole site on the home page) once GoatCounter answers; stay hidden on any failure or a zero count.
   (function () {
     var el = document.querySelector('.views[data-path]');
     if (!el || !window.fetch) return;
