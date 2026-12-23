@@ -48,12 +48,14 @@
 
   {{ content }}
   {% include mono/x-embeds.html %}
-  {% if site.goatcounter and site.goatcounter != '' %}{% include mono/goatcounter.html %}{% endif %}
 
   <footer>
-    <span>© {{ 'now' | date: '%Y' }} {{ site.author.author__name }}</span>
+    <span>© {{ 'now' | date: '%Y' }} {{ site.author.author__name }}
+      {%- if page.url == '/' and site.goatcounter and site.goatcounter != '' %}<span class="views" data-path="TOTAL" hidden> · <span data-views></span> <span data-views-label>views</span></span>{% endif -%}
+    </span>
     <span>Built with Jekyll · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
   </footer>
+  {% if site.goatcounter and site.goatcounter != '' %}{% include mono/goatcounter.html %}{% endif %}
 
 </div>
 <script>
